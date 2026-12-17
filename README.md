@@ -2,45 +2,86 @@
 
 Follows every implementation project from signed order to first bill, and tests the delivery team's register against the records that actually matter.
 
-**[▶ Open the live demo](https://athar-karim.github.io/order-to-billing-check/)** · runs in your browser on synthetic data · part of [Athar Karim's FP&A and people-analytics portfolio](https://athar-karim.github.io/)
+<p align="center">
+  <a href="https://athar-karim.github.io/order-to-billing-check/"><img src="https://img.shields.io/badge/Live%20Demo-Open%20in%20browser-0D9488?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Data-Synthetic-115E59?style=for-the-badge" alt="Data: Synthetic">
+  <img src="https://img.shields.io/badge/JavaScript-No%20dependencies-134E4A?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript, no dependencies">
+  <img src="https://img.shields.io/badge/RevOps-Portfolio-0F766E?style=for-the-badge" alt="Portfolio area">
+</p>
 
-[![Order to Billing Revenue Assurance screenshot](screenshot.png)](https://athar-karim.github.io/order-to-billing-check/)
+<p align="center">
+  <a href="https://athar-karim.github.io/order-to-billing-check/"><img src="https://athar-karim.github.io/img/order-to-billing-check.png" alt="Order to Billing Revenue Assurance live demo preview" width="100%"></a>
+</p>
+<p align="center">
+  <b><a href="https://athar-karim.github.io/order-to-billing-check/">Try the Live Demo →</a></b><br>
+  <sub>Runs in your browser on synthetic data · no install needed</sub>
+</p>
 
-## The Problem
+## Why This Exists
 
-Projects are signed but billing starts late or never, and the forecast counts projects that have no signed order behind them. Revenue leaks quietly between sales, delivery and billing.
+Projects are signed but billing starts late or never, and the forecast counts projects that have no signed order behind them. Revenue leaks quietly between sales, delivery and billing. This check traces every project ID from signed order to first billing and gives every doubtful row of the delivery register one clear verdict.
 
-## What It Does
+## What It Covers
 
-- Project-ID tracker: every implementation project followed from signed order to first billing, with ageing.
-- Signed-order check: every row of the delivery register tested against the ID sheet, the signed order files and billing, with one verdict per doubtful row.
-- A clear rule for which source wins: the signed order and invoice first, then the ID sheet; the register is used only for status and dates.
-- Rulings are stored as data and survive every rebuild; some can be flagged to be asked again next time.
-- Corrections are batched and sent to the register owner in one go, never row by row.
-- "Rebuild with next week's register" shows rulings carrying over between refreshes.
+| Module | What It Shows |
+| --- | --- |
+| **Signed Order → First Bill Funnel** | Client IDs issued, signed order found, order agrees with the ID sheet, billing started and concluded, with the IDs that drop out at each step. |
+| **ID Tracker** | Every project ID followed from issue to billing start, with months to billing, open IDs against their expected range, and lifecycle status. |
+| **Register Check** | Every row of the delivery register tested against the ID sheet, the signed order files and billing, with one verdict per doubtful row, forecast-feeding rows first. |
+| **Source-of-Truth Rules** | The signed order and invoice first, then the ID sheet; the register is used only for status and dates. |
+| **Rulings and Corrections** | Rulings are stored as data and survive every rebuild; corrections are batched and sent to the register owner in one go, never row by row. |
+| **Weekly Rebuild** | “Rebuild with next week's register” shows rulings carrying over between refreshes, and the weekly review compares verdicts week to week. |
+| **Clients and Reviews** | Slowest clients by median months to billing, billed codes with no backing, a client view, and a month-in-review summary. |
+| **Self-Checks** | The check tests itself and reports how many of its self-checks pass. |
 
-## Run It
+**Screens in the demo:** Overview · Register Check · Corrections · ID Tracker · Clients · Client View · Month in Review · Weekly Review · Rulings · Self-Checks · Definitions and About
 
-- **Online:** open the [live demo](https://athar-karim.github.io/order-to-billing-check/).
-- **Locally:** download this repo and open `index.html` in any modern browser. There is no install, server or build step, and nothing is sent anywhere.
+## How It Works
 
-## The Data
+```text
+order-to-billing-revenue-assurance/
+├── index.html      # the whole demo: synthetic data, calculation logic, charts and interface
+├── README.md       # this file
+├── LICENSE         # MIT licence
+└── screenshot.png  # earlier static screenshot (the README hero now uses the live site thumbnail)
+```
 
-Every figure is synthetic, generated by a script with a fixed seed. The companies, clients, people and currencies are invented, and nothing describes a real employer or real results.
+- **One self-contained file.** All data, logic and charts live in `index.html`; there are no external scripts, packages or build tools.
+- **Recalculates in the browser.** Changing an input or filter re-runs the logic on the page, so the method is open to inspection.
+- **Built-in explanations.** The demo explains its inputs, rules and how to read each result, and flags exceptions for review.
+- **Only external request:** the Google Fonts stylesheet (Manrope and JetBrains Mono). No data is sent anywhere.
 
-## How It Was Built
+## Running Locally
 
-The method is my own design. I frame the problem and design the rules, the model and the checks before any code exists.
-I come up with the idea, an AI coding assistant helps execute it, and I refine the result against the big picture and my checks.
+```bash
+git clone https://github.com/athar-karim/order-to-billing-revenue-assurance.git
+cd order-to-billing-revenue-assurance
+```
 
-## More Work
+Then open `index.html` in any modern browser. There is no install, server or build step.
 
-- [Revenue Forecasting Engine](https://github.com/athar-karim/revenue-forecasting-engine): Line-level revenue forecaster
-- [Revenue Flash Dashboard](https://github.com/athar-karim/revenue-flash-dashboard): Monthly revenue flash
-- [Compensation Review Model](https://github.com/athar-karim/compensation-review-model): Annual pay review model
-- [Workforce Analytics Dashboard](https://github.com/athar-karim/workforce-analytics-dashboard): Workforce and engagement dashboard
-- [All live demos](https://athar-karim.github.io/) · [CV](https://athar-karim.github.io/Athar-Karim-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/athar-karim/)
+If you prefer to serve it over HTTP:
 
-## Licence
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
 
-MIT. You can use and adapt this freely; please keep the copyright notice, which credits Athar Karim.
+## Data, Methodology and Attribution
+
+- **Synthetic data only.** Every figure is synthetic, generated by a script with a fixed seed. The companies, clients, people and currencies are invented, and nothing describes a real employer or real results.
+- **How it was built.** My idea and method; an AI coding assistant helped execute, and I refined the result against the checks.
+- **Licence.** MIT. You can use and adapt this freely; please keep the copyright notice, which credits Athar Karim. See [LICENSE](LICENSE).
+
+## More Systems by Athar Karim
+
+| Repository | System | Live Demo |
+| --- | --- | --- |
+| [revenue-forecasting-engine](https://github.com/athar-karim/revenue-forecasting-engine) | Line-Level Revenue Forecaster | [Open](https://athar-karim.github.io/forecasting-engine/) |
+| [revenue-flash-dashboard](https://github.com/athar-karim/revenue-flash-dashboard) | Monthly Revenue Flash | [Open](https://athar-karim.github.io/revenue-flash/) |
+| [compensation-review-model](https://github.com/athar-karim/compensation-review-model) | Annual Pay Review Model (hand-built in Excel) | [Open](https://athar-karim.github.io/compensation-review/) |
+| [workforce-analytics-dashboard](https://github.com/athar-karim/workforce-analytics-dashboard) | Workforce and Engagement Dashboard (hand-built in Excel) | [Open](https://athar-karim.github.io/workforce-dashboard/) |
+| [athar-karim.github.io](https://github.com/athar-karim/athar-karim.github.io) | Source for the portfolio site and all 24 live browser demos | [Open](https://athar-karim.github.io/) |
+
+**Full portfolio:** [athar-karim.github.io](https://athar-karim.github.io/) (26 systems) · [CV (PDF)](https://athar-karim.github.io/Athar-Karim-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/athar-karim/) · [GitHub profile](https://github.com/athar-karim)
