@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this system or method, please cite it as below."
+type: software
+title: "Order to Billing Revenue Assurance"
+authors:
+  - family-names: "Karim"
+    given-names: "Athar"
+repository-code: "https://github.com/athar-karim/order-to-billing-revenue-assurance"
+url: "https://athar-karim.github.io/order-to-billing-check/"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-18"

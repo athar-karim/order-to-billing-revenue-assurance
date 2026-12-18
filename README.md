@@ -37,6 +37,16 @@ Projects are signed but billing starts late or never, and the forecast counts pr
 
 **Screens in the Demo:** Overview · Register Check · Corrections · ID Tracker · Clients · Client View · Month in Review · Weekly Review · Rulings · Self-Checks · Definitions and About
 
+## KPIs Covered
+
+| KPI | What It Measures |
+| --- | --- |
+| **Order-to-First-Bill Funnel** | Client IDs issued, signed order found, order agrees with the ID sheet, billing started and concluded, with drop-outs at each step. |
+| **Months to Billing** | Months from a project ID being issued to billing starting. |
+| **Open IDs Against Expected Range** | IDs not yet billing, compared with their expected months-to-billing range. |
+| **Median Months to Billing by Client** | The slowest clients ranked by median months to billing. |
+| **Self-Checks Passed** | How many of the check's own self-checks pass. |
+
 ## How It Works
 
 ```text
